@@ -544,3 +544,142 @@ kbd{font-family:inherit;font-size:.82rem;font-weight:700;border:1px solid #CFC4B
 /* 비공식 시안 배지 */
 .mockup-badge{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;background:rgba(42,13,15,.88);color:#fff;font-size:12px;line-height:1.4;padding:6px 12px;border-radius:999px;pointer-events:none;max-width:calc(100vw - 24px)}
 @media print{.mockup-badge{display:none}}
+
+/* =====================================================================
+   v3 테마 — 고려대학교 홈페이지 양식 참고
+   각진 구획, 얇은 선, 가운데 제목 + 짧은 버건디 선, 명조 제목 + 고딕 본문
+   ===================================================================== */
+@font-face{font-family:"Noto Serif KR";font-weight:200 900;font-display:swap;src:url(../fonts/NotoSerifKR.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans KR";font-weight:100 900;font-display:swap;src:url(../fonts/NotoSansKR.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:300 700;font-display:swap;src:url(../fonts/CormorantGaramond.woff2) format("woff2")}
+:root{
+  --paper:#fff;--ink:#242120;--muted:#5c5856;--line:#e2dfdc;--tint:#f6f4f2;
+  --sans:"Noto Sans KR","Pretendard",system-ui,"Malgun Gothic",sans-serif;
+  --display:"Noto Serif KR","Batang",serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --shadow:none;--shadow-up:none;
+}
+body{letter-spacing:-.012em}
+h1,h2,h3,h4,.place .room,.vision p{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+.brand b{font-family:var(--display);font-weight:600}
+.gnav .top,.btn,.tab,.btn-explore,.link-arrow{font-weight:500}
+.en{font-style:normal;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.prof-card h3 .en,.split-fig .en{font-style:italic;text-transform:none;letter-spacing:.02em}
+
+/* 모든 모서리를 각지게 */
+.btn,.btn-explore,.chip,.badge,.skip,.burger,.card,.photo,.intro-fig img,.vision,.path .ico,
+.prof-card,.prof-card .ph,.prof-card .topics li,.prof-mini-item,.prof-mini-item img,.news-item,
+.other-boards a,.place,.place .pin,.gal figure,.lb img,.lb.map,.dlg-close,.lb-nav button,
+.mapbtn,.mapbtn .zoom,.mapbtn img,select,input[type=number],.result,.verdict,.result .meter,
+.tree,.tree button,.preview,.pv-body .imp,kbd,.sns a,.mockup-badge,.mega li a,.tab,
+.timeline li::before,.dots li::before,:focus-visible{border-radius:0!important}
+.site-footer .sns a{border-radius:0}
+
+/* 떠 있는 효과 제거 */
+.card.lift:hover,.mapbtn:hover{transform:none}
+@media (hover:hover) and (pointer:fine){.card.lift:hover{transform:none;border-color:var(--brand)}}
+.btn:active,.btn-explore:active,.tab:active,.link-arrow:active,.card.lift:active,.prof-mini-item:active,.sns a:active,.news-item:active,.mapbtn:active{transform:none}
+
+/* 헤더 */
+.site-header.solid,.site-header.mega-open{background:#fff}
+@supports (backdrop-filter:blur(8px)){.site-header.solid{background:#fff;backdrop-filter:none}}
+.gnav .top::after{bottom:0;height:3px}
+.btn-explore{border-width:1px}
+.mega{background:#fff;box-shadow:none;border-top:1px solid var(--line)}
+.mega h3{font-family:var(--sans);font-weight:700;border-bottom:1px solid var(--brand)}
+
+/* 버튼 */
+.btn{border-width:1px;min-width:160px;justify-content:space-between;gap:20px}
+.btn.sm{min-width:0}
+
+/* 메인 히어로 */
+.hero::before{background:linear-gradient(90deg,rgba(20,14,14,.72) 0%,rgba(20,14,14,.42) 55%,rgba(20,14,14,.12) 100%),linear-gradient(0deg,rgba(20,14,14,.5),rgba(20,14,14,0) 45%)}
+.hero .eng,.hero .en{font-size:clamp(.95rem,1.3vw,1.15rem);color:#fff;letter-spacing:.3em}
+.hero h1{font-weight:600;letter-spacing:-.03em;line-height:1.22;font-size:clamp(2.3rem,5.8vw,4.6rem)}
+.hero .lead{color:#f1eeee}
+
+/* 서브 배너: 가운데 제목 */
+.banner{text-align:center;padding:calc(var(--hd) + 84px) 0 76px}
+.banner::before{background:rgba(28,18,18,.62)}
+.banner h1{font-size:clamp(2.1rem,4.4vw,3.1rem);margin-bottom:14px}
+.banner p{margin-inline:auto;color:#eee8e7}
+.banner .en{font-size:.95rem;color:#e6dcdb;letter-spacing:.3em;margin-bottom:10px}
+.crumb ol{justify-content:center;color:#ddd3d2}
+
+/* 하위 메뉴: 알약 토글 대신 선으로 나눈 구획 바 */
+.tabbar,.local-tabs .tablist{background:#fff}
+@supports (backdrop-filter:blur(8px)){.tabbar{background:#fff;backdrop-filter:none}}
+.tabs-nosticky{background:none}
+.tablist{gap:0;padding-block:0}
+.tabbar .tablist,.local-tabs .tablist{border-left:1px solid var(--line)}
+.tab{position:relative;flex:1 0 auto;min-height:58px;background:#fff;color:var(--muted);border-right:1px solid var(--line);transition:color .15s ease,background-color .15s ease}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--brand);transform:scaleX(0);transition:transform .18s var(--ease)}
+@media (hover:hover) and (pointer:fine){.tab:hover{background:var(--tint);color:var(--ink)}}
+.tab[aria-selected="true"]{background:#fff;color:var(--brand);font-weight:700}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:focus-visible{outline-offset:-4px}
+.local-tabs .tablist{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:28px}
+.local-tabs .tab{min-height:52px}
+
+/* 섹션 제목: 가운데 + 짧은 버건디 선 */
+.sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;border-top:0;padding-top:0;gap:0;margin-bottom:clamp(36px,4.6vw,56px)}
+.sec-head .en{order:-1;font-size:.9rem;color:var(--brand);letter-spacing:.3em;margin-bottom:8px}
+.dark .sec-head .en{color:#e8c9c5}
+.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.sec-head h2::after{content:"";display:block;width:56px;height:3px;background:var(--brand);margin:20px auto 0}
+.sec-head p{margin-top:20px}
+@media (max-width:560px){.sec-head .en{display:block}}
+.section.alt{background:var(--tint);border:0}
+.lede{font-family:var(--display);font-weight:500!important}
+
+/* 카드·블록 */
+.card{box-shadow:none}
+.path{border-top:2px solid var(--ink)}
+.path .ico{background:transparent;place-items:center start;width:auto;height:auto;margin-bottom:18px}
+.path .ico .ic{width:34px;height:34px;stroke-width:1.25}
+.path .rel{border-top:1px solid var(--line)}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:500;padding:4px 12px}
+.badge{font-weight:500}
+.vision{background:transparent;color:var(--ink);padding:28px 0;border-block:1px solid var(--brand)}
+.vision .en{color:var(--brand);font-size:.9rem}
+.vision p{font-weight:500}
+.goal .n{font-style:normal}
+
+/* 교수 */
+.prof-card{box-shadow:none;border-width:1px 0 0;border-top:1px solid var(--ink);padding:22px 0}
+.prof-card .topics{gap:0;display:block;line-height:1.7}
+.prof-card .topics li{display:inline;background:none;color:var(--muted);font-weight:400;padding:0}
+.prof-card .topics li+li::before{content:" · "}
+.prof-mini-item{border-width:1px 0 0;border-top:1px solid var(--line);padding:14px 0}
+.prof-mini-item img{width:58px;height:72px}
+.prof-mini-item small{font-weight:500}
+
+/* 소식 */
+.news-item::after{background:linear-gradient(0deg,rgba(18,12,12,.86),rgba(18,12,12,.05) 62%)}
+.news-item h3{font-family:var(--sans);font-weight:500}
+
+/* 게시판: 표 형식 */
+.board li{padding:16px 14px}
+.board li:first-child{border-top:2px solid #333}
+.board li:last-child{border-bottom:1px solid #b9b5b2}
+@media (hover:hover) and (pointer:fine){.board li:hover{background:#fafaf9}}
+.board .t{font-weight:500}
+.other-boards{background:var(--tint)}
+.other-boards a{border-width:1px;font-weight:500}
+.acc{border-top:2px solid #333}
+.acc-q{font-weight:500}
+
+/* 기타 */
+.cta h2{font-weight:600}
+.place{background:var(--tint)}
+.place::before{display:none}
+.place .pin{width:42px;height:42px}
+.gal figure{box-shadow:none;border:1px solid var(--line)}
+.gal figcaption{font-weight:500}
+.tree button[aria-current="true"]{background:var(--tint);color:var(--brand);box-shadow:inset 3px 0 0 var(--brand)}
+.preview{box-shadow:none}
+.mapbtn{box-shadow:none}
+.sns a{font-weight:500}
+.result h3{font-family:var(--sans)}
+.quote cite,.cert b,.subj .nm{font-weight:500}
+.mockup-badge{background:rgba(36,33,32,.88)}
