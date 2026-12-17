@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>학사정보 | 호서대학교 심리학과 (리디자인 시안)</title>
+<meta name="description" content="호서대학교 심리학과 졸업안내와 졸업시험 면제 확인기, 장학·학사일정 안내">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="학사정보 | 호서대학교 심리학과 (리디자인 시안)">
+<meta property="og:description" content="호서대학교 심리학과 졸업안내와 졸업시험 면제 확인기, 장학·학사일정 안내">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta name="theme-color" content="#89171A">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<section class="banner">
+  <div class="bg"><img src="assets/img/hero.jpg" width="1920" height="620" alt="" style="object-position:30% 50%"></div>
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치"><ol><li><a href="index.html">홈</a></li><li aria-current="page">학사정보</li></ol></nav>
+    <span class="en">Academics</span>
+    <h1>학사정보</h1>
+    <p>졸업 요건을 읽고, 내 성적으로 바로 확인해 보세요.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="tabbar" data-tabs="page">
+    <div class="wrap"><div class="tablist" role="tablist" aria-label="학사정보 하위 페이지">
+      <button class="tab" role="tab" type="button" id="tab-graduation" data-tab="graduation" aria-controls="panel-graduation" aria-selected="true">졸업안내</button>
+      <button class="tab" role="tab" type="button" id="tab-checker" data-tab="checker" aria-controls="panel-checker" aria-selected="false">졸업시험 면제 확인기</button>
+      <button class="tab" role="tab" type="button" id="tab-scholarship" data-tab="scholarship" aria-controls="panel-scholarship" aria-selected="false">장학안내</button>
+      <button class="tab" role="tab" type="button" id="tab-calendar" data-tab="calendar" aria-controls="panel-calendar" aria-selected="false">학사일정</button>
+    </div></div>
+  </div>
+
+  <section class="tabpanel" role="tabpanel" id="panel-graduation" aria-labelledby="tab-graduation"><div class="wrap">
+    <p class="lede" style="max-width:36em">졸업시험은 <b>전공과목</b>과 <b>영어</b>로 이루어집니다.</p>
+    <div class="grid g2" style="margin-top:32px;align-items:start">
+      <article class="card pad">
+        <h2 class="h-sub">전공과목</h2>
+        <ul class="checks">
+          <li>4학년 마지막 학기에 응시합니다. 초과학기가 예상될 때만 미리 응시할 수 있습니다.</li>
+          <li><b>8과목 중 2과목에서 70점 이상</b>이면 통과합니다.</li>
+        </ul>
+        <p class="note" style="margin:16px 0 8px">시험 대상 8과목</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">심리학입문</span><span class="chip">심리통계</span><span class="chip">조직심리학</span><span class="chip">인사심리학</span><span class="chip">인지심리학</span><span class="chip">상담이론과 실제</span><span class="chip">소비자심리학</span><span class="chip">진로상담</span></div>
+      </article>
+      <article class="card pad">
+        <h2 class="h-sub">면제 조건</h2>
+        <ul class="checks">
+          <li>해당 과목 성적이 <b>A0 이상</b>이면 그 과목 시험이 면제됩니다.<br><span class="note">예: 심리학입문 A0 + 상담이론과 실제 A+ → 통과</span></li>
+          <li>자격증 <b>필기 합격</b> 시 관련 과목이 면제됩니다.</li>
+          <li>자격증 <b>실기 합격</b> 시 전공시험이 면제됩니다.</li>
+        </ul>
+        <p class="note">직업상담사·청소년상담사·임상심리사는 &lsquo;상담이론과 실제&rsquo;, 사회조사분석사는 &lsquo;심리통계&rsquo;와 연결됩니다.</p>
+      </article>
+      <article class="card pad">
+        <h2 class="h-sub">영어</h2>
+        <ul class="checks">
+          <li>토익 <b>500점 이상</b>이면 면제됩니다. 정규토익, 호서모의토익만 인정하며 마지막 학기에 iopsy@hoseo.edu로 제출합니다.</li>
+          <li>또는 전공영어시험 <b>70점 이상</b>이면 통과합니다.</li>
+          <li>취업계 대상자는 재직증명서와 4대보험 가입증명서로 영어만 면제됩니다.</li>
+        </ul>
+      </article>
+      <article class="card pad" style="background:var(--tint)">
+        <h2 class="h-sub">내 상황으로 바로 확인</h2>
+        <p>성적과 자격증, 토익 점수를 넣으면 통과 여부를 바로 알려 드립니다.</p>
+        <a class="btn" href="#checker">면제 확인기 열기<i data-i="right"></i></a>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="tabpanel" role="tabpanel" id="panel-checker" aria-labelledby="tab-checker" hidden><div class="wrap">
+    <h2 class="h-sub" style="font-size:clamp(1.6rem,3vw,2.3rem)">졸업시험 면제 확인기</h2>
+    <p class="note" style="margin-bottom:32px">입력한 값은 이 화면에서만 계산하며 저장하거나 전송하지 않습니다.</p>
+    <div data-render="checker"></div>
+  </div></section>
+
+  <section class="tabpanel" role="tabpanel" id="panel-scholarship" aria-labelledby="tab-scholarship" hidden><div class="wrap">
+    <div style="max-width:560px"><a class="card linkcard lift" href="http://www.hoseo.ac.kr/Home/Contents.mbz?action=MAPP_1708300193" target="_blank" rel="noopener"><i data-i="book"></i><h2 style="font-size:1.4rem;margin:0">장학안내</h2><p>장학 제도는 대학 본부에서 안내합니다. 아래 버튼을 누르면 호서대학교 본부 사이트가 새 창으로 열립니다.</p><span class="go">본부 장학안내 열기(새 창)<i data-i="ext"></i></span></a></div>
+  </div></section>
+
+  <section class="tabpanel" role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" hidden><div class="wrap">
+    <div style="max-width:560px"><a class="card linkcard lift" href="http://www.hoseo.ac.kr/Home/Contents.mbz?action=MAPP_2405312496" target="_blank" rel="noopener"><i data-i="book"></i><h2 style="font-size:1.4rem;margin:0">학사일정</h2><p>학사일정은 대학 본부에서 안내합니다. 아래 버튼을 누르면 호서대학교 본부 사이트가 새 창으로 열립니다.</p><span class="go">본부 학사일정 열기(새 창)<i data-i="ext"></i></span></a></div>
+  </div></section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
